@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  task: one
+  occurrence_date: 2026-06-30
+  status: MyString
+  overridden_title: MyString
+  overridden_description: MyText
+  rescheduled_at: 2026-06-30 04:30:53
+
+two:
+  task: two
+  occurrence_date: 2026-06-30
+  status: MyString
+  overridden_title: MyString
+  overridden_description: MyText
+  rescheduled_at: 2026-06-30 04:30:53

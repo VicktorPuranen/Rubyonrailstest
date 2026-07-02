@@ -1,0 +1,71 @@
+<div class="container-fluid mt-2" style="max-width: 1000px; margin-left: 0;">
+  <h2 class="mb-4 fw-bold text-dark" style="font-size: 2rem;">Создание новой задачи</h2>
+
+  <%= form_with model: @task, url: tasks_path, local: true do |f| %>
+    
+    <div class="card mb-4 shadow-sm border-0">
+      <div class="card-header bg-white fw-bold fs-5 text-dark py-3 border-bottom-0">
+        Параметры задачи
+      </div>
+      <div class="card-body pt-0">
+        
+        <div class="mb-3">
+          <%= f.label :title, "Название", class: "form-label fw-bold text-dark small" %>
+          <%= f.text_field :title, class: "form-control py-2", placeholder: "Введите краткое название задачи..." %>
+        </div>
+
+        <div class="mb-3">
+          <%= f.label :description, "Описание", class: "form-label fw-bold text-dark small" %>
+          <%= f.text_area :description, class: "form-control", rows: 4, placeholder: "Подробно опишите задачу, пациента (ФИО, г/р), действия..." %>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <%= f.label :status, "Статус", class: "form-label fw-bold text-dark small" %>
+            <%= f.select :status, [['Новая', 'pending'], ['Выполняется', 'in_progress']], {}, class: "form-select py-2" %>
+          </div>
+          
+          <div class="col-md-6 mb-3">
+            <%= f.label :start_date, "Срок выполнения (ScheduledAt)", class: "form-label fw-bold text-dark small" %>
+            <div class="input-group">
+              <span class="input-group-text bg-white border-end-0 text-secondary"><i class="bi bi-calendar3"></i></span>
+              <%= f.date_field :start_date, class: "form-control py-2 border-start-0", value: "2023-10-25" %>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="card mb-4 shadow-sm border-0">
+      <div class="card-header text-white fw-bold fs-5 py-3" style="background-color: #0d47a1; border: none;">
+        Настройки повторяемости
+      </div>
+      <div class="card-body pt-4">
+        
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <%= f.label :recurrence_type, "Тип повторения:", class: "form-label fw-bold text-dark small" %>
+            <%= f.select :recurrence_type, [
+              ['ежедневно', 'daily'],
+              ['Одиночная задача', 'single'],
+              ['Ежемесячно', 'monthly']
+            ], {}, class: "form-select py-2" %>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <%= f.label :recurrence_interval, "Периодичность (в днях):", class: "form-label fw-bold text-dark small" %>
+            <%= f.number_field :recurrence_interval, class: "form-control py-2", value: 1, min: 1 %>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="mb-5 d-flex gap-2">
+      <%= f.submit "Создать задачу", class: "btn text-white px-4 py-2 fw-bold rounded-3", style: "background-color: #0d47a1;" %>
+      <%= link_to "Отмена", "/tasks", class: "btn btn-light border text-secondary px-4 py-2 fw-bold rounded-3" %>
+    </div>
+
+  <% end %>
+</div>

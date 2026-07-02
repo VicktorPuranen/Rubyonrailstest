@@ -1,0 +1,78 @@
+---
+openapi: 3.0.1
+info:
+  title: API V1
+  version: v1
+paths:
+  "/api/v1/tasks":
+    get:
+      summary: Получить список задач
+      tags:
+      - Задачи
+      parameters:
+      - name: start_date
+        in: query
+        description: Фильтр с даты (YYYY-MM-DD)
+        required: false
+        schema:
+          type: string
+      - name: end_date
+        in: query
+        description: Фильтр по дату (YYYY-MM-DD)
+        required: false
+        schema:
+          type: string
+      - name: status
+        in: query
+        description: Фильтр по статусу (pending, completed, cancelled)
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Список задач успешно получен
+        '400':
+          description: Некорректный формат даты
+    post:
+      summary: Создать новую задачу
+      tags:
+      - Задачи
+      parameters: []
+      responses:
+        '201':
+          description: Задача успешно создана
+        '422':
+          description: Ошибка валидации данных
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                  example: Провести обход
+                description:
+                  type: string
+                  example: Обход пациентов в палате №3
+                status:
+                  type: string
+                  example: pending
+                start_date:
+                  type: string
+                  example: '2026-06-30'
+                recurrence_type:
+                  type: string
+                  example: daily
+                recurrence_interval:
+                  type: integer
+                  example: 1
+              required:
+              - title
+              - status
+              - start_date
+servers:
+- url: https://{defaultHost}
+  variables:
+    defaultHost:
+      default: www.example.com
